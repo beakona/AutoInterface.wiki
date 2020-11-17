@@ -322,7 +322,7 @@ partial class Person
 
    async ValueTask ITest.Method3Async()
    {
-     await this.aspect1.Method3Async();
+      await this.aspect1.Method3Async();
       await this.aspect2.Method3Async();
    }
 
