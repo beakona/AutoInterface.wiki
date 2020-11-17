@@ -114,8 +114,8 @@ Auto-generated accompanying source:
 ```csharp
 partial class Person
 {
-   void IPrintable.Print() => (this.aspect1 as IPrintable)?.Print();
-   void IScannable.Scan() => (this.aspect1 as IScannable)?.Scan();
+   void IPrintable.Print() => ((IPrintable)this.aspect1).Print();
+   void IScannable.Scan() => ((IScannable)this.aspect1).Scan();
 }
 ```
 <br>
