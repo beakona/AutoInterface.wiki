@@ -47,7 +47,7 @@ Auto-generated accompanying source:
 ```csharp
 partial class Person
 {
-   void IPrintable.Print() => (this.aspect1 as IPrintable)?.Print();
+   void IPrintable.Print() => ((IPrintable)this.aspect1).Print();
 }
 ```
 <br>
