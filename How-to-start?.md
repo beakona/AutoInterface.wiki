@@ -1,3 +1,5 @@
+AutoInterface is a .NET Standard 2.0 library that runs during compile-time.
+
 Inside your .NET project:
 1. Install NuGet package `BeaKona.AutoInterfaceGenerator` or add `BeaKona.AutoInterfaceGenerator.dll` as Analyzer to your Visual Studio `.csproj` file.
 ```xml
