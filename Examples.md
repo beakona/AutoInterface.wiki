@@ -120,6 +120,39 @@ partial class Person
 ```
 <br>
 
+## Resolving reference
+
+Manually written source:
+
+```csharp
+public interface IPrintable
+{
+   void Print();
+}
+
+public partial class Person : IPrintable
+{
+   [BeaKona.AutoInterface]
+   private IPrintable Aspect1
+   {
+      get
+      {
+         return condition ? myPersonPrinterV1 : myPersonPrinterV2;
+      }
+   }
+}
+```
+
+Auto-generated accompanying source:
+
+```csharp
+partial class Person
+{
+   void IPrintable.Print() => this.Aspect1.Align();
+}
+```
+<br>
+
 ## Custom member implementation
 
 Manually written source:
