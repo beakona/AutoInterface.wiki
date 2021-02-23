@@ -148,7 +148,7 @@ Auto-generated accompanying source:
 ```csharp
 partial class Person
 {
-   void IPrintable.Print() => this.Aspect1.Align();
+   void IPrintable.Print() => this.Aspect1.Print();
 }
 ```
 <br>
