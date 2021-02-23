@@ -120,7 +120,7 @@ partial class Person
 ```
 <br>
 
-## Resolving reference
+## Resolving appropriate reference
 
 Manually written source:
 
