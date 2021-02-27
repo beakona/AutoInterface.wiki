@@ -310,7 +310,7 @@ partial class Person
 }
 ```
 <br>
-More complete scriban template can be found [here](https://github.com/beakona/AutoInterface/wiki/Template).
+More complete scriban template can be found [here2](https://github.com/beakona/AutoInterface/wiki/Template).
 
 ## Async
 
