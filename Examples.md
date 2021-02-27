@@ -284,7 +284,7 @@ partial struct PersonS
 ```
 <br>
 
-## Null condition operator (?., ?[])
+## Template
 
 Manually written source:
 
@@ -296,7 +296,7 @@ interface IPrintable
 
 public partial class Person : IPrintable
 {
-   [BeaKona.AutoInterface(AllowNullConditionOperator = true)]
+   [BeaKona.AutoInterface(TemplateLanguage = "scriban", TemplateBody = "customizable template definition")]
    private readonly IPrintable? aspect1 = null;
 }
 ```
@@ -306,10 +306,11 @@ Auto-generated accompanying source:
 ```csharp
 partial class Person
 {
-   void IPrintable.Print() => this.aspect1?.Print();
+   customizable template definition
 }
 ```
 <br>
+More complete scriban template can be found [here](https://github.com/beakona/AutoInterface/wiki/Template).
 
 ## Async
 
