@@ -345,7 +345,7 @@ partial class Person
 
 ## Partial template
 
-Partial template also can be defined inline (from string) or from file.
+Partial template can be defined inline (from string) or from file.
 
 Manually written source:
 
