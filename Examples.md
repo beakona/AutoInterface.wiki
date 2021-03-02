@@ -361,9 +361,9 @@ public partial class Person : IPrintable
    [BeaKona.AutoInterfaceTemplate(BeaKona.AutoInterfaceTargets.Method,
           Filter="regex member name matcher", Body="customizable template1 definition")]
    [BeaKona.AutoInterfaceTemplate(BeaKona.AutoInterfaceTargets.Method,
-          Filter="another name matcher", Body="customizable template2 definition")]
+          Filter="another name matcher", Body="template2")]
    [BeaKona.AutoInterfaceTemplate(BeaKona.AutoInterfaceTargets.PropertyGetter,
-          Filter="another name matcher", Body="customizable template2 definition")]
+          Filter="propery1", Body="template3")]
    private readonly IPrintable? aspect1 = null;
 }
 ```
