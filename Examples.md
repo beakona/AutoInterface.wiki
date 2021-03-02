@@ -228,7 +228,8 @@ partial class Person
       remove => this.aspect1.Done -= value;
    }
 
-   void ITest.Method1(int a, out int b, ref int c, in int d, params int[] e) => this.aspect1.Method1(a, out b, ref c, in d, e);
+   void ITest.Method1(int a, out int b, ref int c, in int d, params int[] e)
+        => this.aspect1.Method1(a, out b, ref c, in d, e);
 
    void ITest.Method2(int a = 1) => this.aspect1.Method2(a);
 }
@@ -296,7 +297,8 @@ interface IPrintable
 
 public partial class Person : IPrintable
 {
-   [BeaKona.AutoInterface(TemplateLanguage = "scriban", TemplateBody = "customizable template definition")]
+   [BeaKona.AutoInterface(TemplateLanguage = "scriban",
+        TemplateBody = "customizable template definition")]
    private readonly IPrintable? aspect1 = null;
 }
 ```
@@ -324,7 +326,8 @@ interface IPrintable
 
 public partial class Person : IPrintable
 {
-   //add file mytemplate.scriban in yout VS project and set it's build action to: 'C# analyzer additional file'
+   // add file mytemplate.scriban in yout VS project
+   // and set it's build action to: 'C# analyzer additional file'
    [BeaKona.AutoInterface(TemplateFileName = "mytemplate.scriban")]
    private readonly IPrintable? aspect1 = null;
 }
@@ -355,9 +358,12 @@ interface IPrintable
 public partial class Person : IPrintable
 {
    [BeaKona.AutoInterface]
-   [BeaKona.AutoInterfaceTemplate(BeaKona.AutoInterfaceTargets.Method, Filter="regex member name matcher", Body="customizable template1 definition")]
-   [BeaKona.AutoInterfaceTemplate(BeaKona.AutoInterfaceTargets.Method, Filter="another name matcher", Body="customizable template2 definition")]
-   [BeaKona.AutoInterfaceTemplate(BeaKona.AutoInterfaceTargets.PropertyGetter, Filter="another name matcher", Body="customizable template2 definition")]
+   [BeaKona.AutoInterfaceTemplate(BeaKona.AutoInterfaceTargets.Method,
+          Filter="regex member name matcher", Body="customizable template1 definition")]
+   [BeaKona.AutoInterfaceTemplate(BeaKona.AutoInterfaceTargets.Method,
+          Filter="another name matcher", Body="customizable template2 definition")]
+   [BeaKona.AutoInterfaceTemplate(BeaKona.AutoInterfaceTargets.PropertyGetter,
+          Filter="another name matcher", Body="customizable template2 definition")]
    private readonly IPrintable? aspect1 = null;
 }
 ```
@@ -367,9 +373,13 @@ Auto-generated accompanying source:
 ```csharp
 partial class Person
 {
-   customizable template definition
+   //member is generated using default template because
+   //no custom implementation is matched
+   void IPrintable.Print() => this.aspect1.Print();
 }
 ```
+
+Enum AutoInterfaceTargets definition:
 
 ```cs
 [Flags]
