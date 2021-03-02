@@ -284,7 +284,7 @@ partial struct PersonS
 ```
 <br>
 
-## Template
+## Full template from string
 
 Manually written source:
 
@@ -311,6 +311,86 @@ partial class Person
 ```
 <br>
 More complete scriban template can be found on template page.
+
+## Full template from file
+
+Manually written source:
+
+```csharp
+interface IPrintable
+{
+   void Print();
+}
+
+public partial class Person : IPrintable
+{
+   //add file mytemplate.scriban in yout VS project and set it's build action to: 'C# analyzer additional file'
+   [BeaKona.AutoInterface(TemplateFileName = "mytemplate.scriban")]
+   private readonly IPrintable? aspect1 = null;
+}
+```
+
+Auto-generated accompanying source:
+
+```csharp
+partial class Person
+{
+   customizable template definition
+}
+```
+<br>
+
+## Partial template
+
+Partial template also can be defined inline (from string) or from file.
+
+Manually written source:
+
+```csharp
+interface IPrintable
+{
+   void Print();
+}
+
+public partial class Person : IPrintable
+{
+   [BeaKona.AutoInterface]
+   [BeaKona.AutoInterfaceTemplate(BeaKona.AutoInterfaceTargets.Method, Filter="regex member name matcher", Body="customizable template1 definition")]
+   [BeaKona.AutoInterfaceTemplate(BeaKona.AutoInterfaceTargets.Method, Filter="another name matcher", Body="customizable template2 definition")]
+   [BeaKona.AutoInterfaceTemplate(BeaKona.AutoInterfaceTargets.PropertyGetter, Filter="another name matcher", Body="customizable template2 definition")]
+   private readonly IPrintable? aspect1 = null;
+}
+```
+
+Auto-generated accompanying source:
+
+```csharp
+partial class Person
+{
+   customizable template definition
+}
+```
+
+```cs
+[Flags]
+public enum AutoInterfaceTargets : byte
+{
+   Method = 0x01,
+   PropertyGetter = 0x02,
+   PropertySetter = 0x04,
+   IndexerGetter = 0x08,
+   IndexerSetter = 0x10,
+   EventAdder = 0x20,
+   EventRemover = 0x40,
+   Property = PropertyGetter | PropertySetter,
+   Indexer = IndexerGetter | IndexerSetter,
+   Event = EventAdder | EventRemover,
+   Getter = PropertyGetter | IndexerGetter,
+   Setter = PropertySetter | IndexerSetter,
+   All = Method | Property | Indexer | Event,
+}
+```
+<br>
 
 ## Async
 
