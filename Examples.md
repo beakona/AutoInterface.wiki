@@ -52,6 +52,38 @@ partial class Person
 ```
 <br>
 
+## Recursive interface types
+
+Manually written source:
+
+```csharp
+interface IPrintable
+{
+   void Print();
+}
+interface IPrintableEx : IPrintable
+{
+   void PrintEx();
+}
+
+public partial class Person : IPrintable
+{
+   [BeaKona.AutoInterface(typeof(IPrintableEx), IncludeBaseInterfaces = true)]
+   private readonly PersonPrinterV1 aspect1 = new PersonPrinterV1();
+}
+```
+
+Auto-generated accompanying source:
+
+```csharp
+partial class Person : IPrintableEx, IPrintable
+{
+   void IPrintable.Print() => ((IPrintable)this.aspect1).Print();
+   void IPrintableEx.PrintEx() => ((IPrintableEx)this.aspect1).PrintEx();
+}
+```
+<br>
+
 ## Single interface - multiple backers
 
 Manually written source:
