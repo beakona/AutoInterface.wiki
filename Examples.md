@@ -66,7 +66,7 @@ interface IPrintableEx : IPrintable
    void PrintEx();
 }
 
-public partial class Person : IPrintable
+public partial class Person
 {
    [BeaKona.AutoInterface(typeof(IPrintableEx), IncludeBaseInterfaces = true)]
    private readonly PersonPrinterV1 aspect1 = new PersonPrinterV1();
