@@ -8,8 +8,7 @@ Inside your .NET project:
 </ItemGroup>
 ```
 2. Mark class as `partial`.
-3. Explicitly enlist target interface in class interface list [NOTE: this is a design decision, not technical restriction].
-4. Append attribute `BeaKona.AutoInterfaceAttribute` to a backing member which will handle calls.
+3. Append attribute `BeaKona.AutoInterfaceAttribute` to a backing member which will handle calls.
 
 ---
 
