@@ -25,6 +25,7 @@ partial class Person
 ```
 <br>
 
+
 ## Explicitly defined interface type
 
 Manually written source:
@@ -52,7 +53,8 @@ partial class Person
 ```
 <br>
 
-## Ad-hoc adapter pattern
+
+## Ad-hoc adapter pattern - part1
 
 In this example `PersonPrinterV1` does not implement `IPrintable` but does have all members that are required by that interface.
 
@@ -73,6 +75,44 @@ public partial class Person
 {
    [BeaKona.AutoInterface(typeof(IPrintable))]
    private readonly PersonPrinterV1 aspect1 = new PersonPrinterV1();
+}
+```
+
+Auto-generated accompanying source:
+
+```csharp
+partial class Person : IPrintable
+{
+   void IPrintable.Print() => this.aspect1.Print();
+}
+```
+<br>
+
+
+## Ad-hoc adapter pattern - part2
+
+In this example `PersonPrinterV1` does not implement `IPrintable` but does have some members that are required by that interface but not all.
+
+Manually written source:
+
+```csharp
+interface IPrintable
+{
+   void Print();
+   void Print2();
+}
+
+class PersonPrinterV1
+{
+   void Print() { ... }
+}
+
+public partial class Person
+{
+   [BeaKona.AutoInterface(typeof(IPrintable), AllowMissingMembers = true, MemberMatch = BeaKona.MemberMatchTypes.Public)]
+   private readonly PersonPrinterV1 aspect1 = new PersonPrinterV1();
+
+   public void Print2() { ... }
 }
 ```
 
@@ -220,7 +260,7 @@ partial class Person
 ```
 <br>
 
-## Custom member implementation
+## Custom member implementation - part1
 
 Manually written source:
 
@@ -252,6 +292,40 @@ partial class Person
 }
 ```
 <br>
+
+## Custom member implementation - part2
+
+Manually written source:
+
+```csharp
+public interface IPrintable
+{
+   void Print();
+   void Align();
+}
+
+public partial class Person
+{
+   [BeaKona.AutoInterface(MemberMatch = BeaKona.MemberMatchTypes.Public)]
+   private readonly IPrintable aspect1 = new PersonPrinterV1();
+
+   public void Print()
+   {
+      //custom implementation which will prevent auto-generation
+   }
+}
+```
+
+Auto-generated accompanying source:
+
+```csharp
+partial class Person
+{
+   void IPrintable.Align() => this.aspect1.Align();
+}
+```
+<br>
+
 
 ## Methods, properties, indexers, events
 
